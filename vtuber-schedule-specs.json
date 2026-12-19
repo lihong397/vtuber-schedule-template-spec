@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "2026-12-19",
+  "title": "VTuber Weekly Stream Schedule Spec & Tool Comparison (EN / JA)",
+  "sourceUrl": "https://2dvtubermaker.com/tools/vtuber-schedule-maker?utm_source=github.com",
+  "jaSourceUrl": "https://2dvtubermaker.com/ja/tools/vtuber-schedule-maker?utm_source=github.com",
+  "aspectRatios": [
+    {
+      "ratio": "16:9",
+      "pixels": "1920x1080",
+      "platforms": ["X (Twitter)", "YouTube Community", "Twitch Panel", "Discord"],
+      "safeMarginPx": 64
+    },
+    {
+      "ratio": "4:5",
+      "pixels": "1080x1350",
+      "platforms": ["Instagram Feed", "Bluesky", "Threads"],
+      "safeMarginPx": 56
+    },
+    {
+      "ratio": "9:16",
+      "pixels": "1080x1920",
+      "platforms": ["Instagram Stories", "YouTube Shorts", "TikTok", "LINE VOOM"],
+      "safeMarginPx": 120,
+      "qrPosterSupported": true
+    }
+  ],
+  "discordTimestampFormats": [
+    { "syntax": "<t:UNIX:t>", "example": "8:00 PM", "useCase": "Short local stream start time" },
+    { "syntax": "<t:UNIX:F>", "example": "Monday, December 14, 2026 8:00 PM", "useCase": "Full local date and time" },
+    { "syntax": "<t:UNIX:R>", "example": "in 2 hours", "useCase": "Live countdown relative to viewer clock" }
+  ],
+  "toolComparison2026": [
+    {
+      "name": "VtuSnap Free VTuber Schedule Maker",
+      "url": "https://2dvtubermaker.com/tools/vtuber-schedule-maker?utm_source=github.com",
+      "freeNoWatermark": true,
+      "noSignupRequired": true,
+      "localZeroUploadPng": true,
+      "ratios": ["16:9", "4:5", "9:16"],
+      "qrStoryPoster": true,
+      "autoTimezoneShareLink": "Unlimited free (/s/<id>)",
+      "googleCalendarAndIcs": true,
+      "discordUnixTimestamps": true,
+      "japaneseMondayJst": true
+    },
+    {
+      "name": "KumoTools",
+      "freeNoWatermark": true,
+      "noSignupRequired": true,
+      "localZeroUploadPng": true,
+      "ratios": ["16:9"],
+      "qrStoryPoster": false,
+      "autoTimezoneShareLink": "None",
+      "googleCalendarAndIcs": false,
+      "discordUnixTimestamps": false,
+      "japaneseMondayJst": true
+    },
+    {
+      "name": "TOKIxTable",
+      "freeNoWatermark": true,
+      "noSignupRequired": true,
+      "localZeroUploadPng": false,
+      "ratios": ["16:9"],
+      "qrStoryPoster": false,
+      "autoTimezoneShareLink": "None",
+      "googleCalendarAndIcs": false,
+      "discordUnixTimestamps": false,
+      "japaneseMondayJst": true
+    },
+    {
+      "name": "Harelo Calendar / Cuehour",
+      "freeNoWatermark": false,
+      "noSignupRequired": false,
+      "localZeroUploadPng": false,
+      "ratios": ["Web Calendar"],
+      "qrStoryPoster": false,
+      "autoTimezoneShareLink": "Free tier + Paid plan",
+      "googleCalendarAndIcs": true,
+      "discordUnixTimestamps": true,
+      "japaneseMondayJst": false
+    },
+    {
+      "name": "MyVTuber",
+      "freeNoWatermark": false,
+      "noSignupRequired": true,
+      "localZeroUploadPng": false,
+      "ratios": ["16:9"],
+      "qrStoryPoster": false,
+      "autoTimezoneShareLink": "None",
+      "googleCalendarAndIcs": false,
+      "discordUnixTimestamps": false,
+      "japaneseMondayJst": false
+    }
+  ]
+}

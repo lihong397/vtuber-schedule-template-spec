@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTuber Weekly Stream Schedule Spec & Free Tool Comparison (2026) | 16:9, 4:5, 9:16 QR Poster</title>
+  <meta name="description" content="Open 2026 VTuber weekly stream schedule layout spec (16:9 / 4:5 / 9:16 QR Story Poster), 0-byte local HTML5 Canvas privacy guide, Discord UNIX timestamp syntax, and comparison of VtuSnap, KumoTools, TOKIxTable, Harelo Calendar, Cuehour, and MyVTuber." />
+  <link rel="canonical" href="https://lihong397.github.io/vtuber-schedule-template-spec/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "VTuber Weekly Stream Schedule Spec & Tool Comparison (2026)",
+    "description": "Canvas sizes (16:9, 4:5, 9:16 QR Story Poster), 0-byte local PNG rendering for unreleased debut art, Discord dynamic timestamps, and 2026 VTuber schedule maker comparison.",
+    "inLanguage": ["en", "ja"],
+    "datePublished": "2026-12-19",
+    "author": { "@type": "Organization", "name": "VtuSnap", "url": "https://2dvtubermaker.com/?utm_source=github.com" },
+    "mainEntityOfPage": "https://lihong397.github.io/vtuber-schedule-template-spec/"
+  }
+  </script>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#9da7b3; --accent:#ff6b4a; --accent2:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:980px; margin:0 auto; padding:36px 20px 64px; }
+    header { background:linear-gradient(135deg,#181f2c,#141923); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:28px; }
+    h1 { margin:0 0 10px; font-size:clamp(1.5rem,3vw,2.15rem); line-height:1.25; }
+    p.lead { margin:0 0 18px; color:var(--muted); font-size:1rem; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; }
+    a.btn { display:inline-block; padding:11px 18px; border-radius:10px; text-decoration:none; font-weight:700; font-size:0.95rem; }
+    a.btn-primary { background:var(--accent); color:#fff; }
+    a.btn-secondary { background:#1f2937; color:#fff; border:1px solid #374151; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; }
+    h2 { margin:0 0 12px; font-size:1.25rem; color:#fff; }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; margin-top:8px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; vertical-align:top; }
+    th { background:#1c2330; color:#fff; }
+    .table-wrap { overflow-x:auto; }
+    code { background:#0b0f16; border:1px solid var(--border); padding:2px 6px; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.88em; color:#7dd3fc; }
+    pre { background:#0b0f16; border:1px solid var(--border); padding:14px; border-radius:10px; overflow-x:auto; color:#e2e8f0; }
+    ul { padding-left:20px; margin:8px 0 0; }
+    li { margin-bottom:6px; }
+    a.inline { color:var(--accent2); }
+    footer { text-align:center; color:var(--muted); font-size:0.86rem; margin-top:32px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>VTuber Weekly Stream Schedule Spec &amp; Free Tool Comparison (2026)</h1>
+      <p class="lead">
+        Open reference for <strong>16:9 / 4:5 / 9:16 QR Story Poster</strong> dimensions, <strong>0-byte browser-local PNG rendering</strong> for unreleased debut art, Discord <code>&lt;t:UNIX:t&gt;</code> timestamps, and unlimited auto-timezone Google Calendar / <code>.ics</code> share cards (EN &amp; 日本語).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://2dvtubermaker.com/tools/vtuber-schedule-maker?utm_source=github.com" target="_blank" rel="noopener">Launch Free Schedule Maker (EN) →</a>
+        <a class="btn btn-secondary" href="https://2dvtubermaker.com/ja/tools/vtuber-schedule-maker?utm_source=github.com" target="_blank" rel="noopener">無料VTuber配信予定表メーカー（日本語）→</a>
+        <a class="btn btn-secondary" href="./vtuber-schedule-specs.json">Download JSON Spec</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. 2026 Stream Schedule Aspect Ratios &amp; Safe Margins</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Aspect Ratio</th><th>Resolution</th><th>Target Platforms</th><th>Safe Margin</th><th>Key Use Case</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>16:9</strong></td><td><code>1920 × 1080</code></td><td>X (Twitter), YouTube Community, Discord, Twitch</td><td>64 px</td><td>Primary weekly schedule graphic without timeline cropping</td></tr>
+            <tr><td><strong>4:5</strong></td><td><code>1080 × 1350</code></td><td>Instagram Feed, Bluesky, Threads</td><td>56 px</td><td>Tall portrait card optimized for mobile feeds</td></tr>
+            <tr><td><strong>9:16 + QR Poster</strong></td><td><code>1080 × 1920</code></td><td>Instagram Stories, YouTube Shorts, TikTok</td><td>120 px top/bottom</td><td>Vertical poster with scannable QR linking to live timezone &amp; calendar card</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 2026 VTuber Schedule Maker Feature Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Free &amp; No Watermark</th>
+              <th>Export Ratios</th>
+              <th>9:16 QR Poster</th>
+              <th>0-Byte Local Art Privacy</th>
+              <th>Auto-Timezone + Google Cal / .ics</th>
+              <th>Discord <code>&lt;t:unix:t&gt;</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a class="inline" href="https://2dvtubermaker.com/tools/vtuber-schedule-maker?utm_source=github.com">VtuSnap Schedule Maker</a></strong></td>
+              <td>Yes (no sign-up)</td>
+              <td><strong>16:9 / 4:5 / 9:16 PNG</strong></td>
+              <td><strong>Yes (1-click)</strong></td>
+              <td><strong>100% Canvas local</strong></td>
+              <td><strong>Unlimited free (<code>/s/...</code>)</strong></td>
+              <td><strong>Yes (1-click)</strong></td>
+            </tr>
+            <tr><td><strong>KumoTools</strong></td><td>Mostly free</td><td>16:9</td><td>No</td><td>Local</td><td>No</td><td>No</td></tr>
+            <tr><td><strong>TOKI×Table</strong></td><td>Free</td><td>16:9</td><td>No</td><td>Partial</td><td>No</td><td>No</td></tr>
+            <tr><td><strong>Harelo Calendar / Cuehour</strong></td><td>Paid tiers</td><td>Web calendar</td><td>No</td><td>Cloud</td><td>Tier limits</td><td>Partial</td></tr>
+            <tr><td><strong>MyVTuber</strong></td><td>Watermark / limits</td><td>16:9</td><td>No</td><td>Cloud</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Discord Dynamic Timestamps &amp; 0-Byte Local Privacy</h2>
+      <p>Convert your weekly stream times into UNIX seconds once so Discord shows every international fan their exact local clock automatically:</p>
+      <pre>📅 Weekly Stream Schedule
+• Mon — Cozy Just Chatting: &lt;t:1797296400:t&gt; (&lt;t:1797296400:R&gt;)
+• Tue — Indie Horror First Playthrough: &lt;t:1797386400:t&gt; (&lt;t:1797386400:R&gt;)</pre>
+      <ul>
+        <li><strong>Unreleased debut art safety (未公開立ち絵の0バイト送信)</strong>: Local PNGs are drawn directly on client-side HTML5 Canvas without uploading image bytes to any server.</li>
+        <li><strong>Japanese native layout (日本語・月曜始まり・JST対応)</strong>: Switch seamlessly between English, Japanese (月〜日・JST), and Chinese with automatic viewer timezone conversion on shared <code>/s/...</code> cards.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Related Free VTuber Browser Tools (VtuSnap)</h2>
+      <ul>
+        <li><a class="inline" href="https://2dvtubermaker.com/tools/vtuber-schedule-maker?utm_source=github.com">Free VTuber Schedule Maker (EN)</a> / <a class="inline" href="https://2dvtubermaker.com/ja/tools/vtuber-schedule-maker?utm_source=github.com">無料VTuber配信予定表メーカー (JA)</a></li>
+        <li><a class="inline" href="https://2dvtubermaker.com/vtuber-background?utm_source=github.com">Free 2.5D VTuber Stream Room Backgrounds</a></li>
+        <li><a class="inline" href="https://2dvtubermaker.com/tools/obs-stinger-transition?utm_source=github.com">Free OBS Stinger Transition Maker (1080p 60fps Transparent WebM)</a></li>
+        <li><a class="inline" href="https://2dvtubermaker.com/tools/live2d-psd-viewer?utm_source=github.com">Free Browser-Local Live2D PSD Layer Checker</a></li>
+        <li><a class="inline" href="https://2dvtubermaker.com/?utm_source=github.com">VtuSnap Official Site — Turn 1 Anime Illustration into a 2D VTuber</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Open spec maintained by <a class="inline" href="https://2dvtubermaker.com/?utm_source=github.com">VtuSnap</a> · Source on <a class="inline" href="https://github.com/lihong397/vtuber-schedule-template-spec">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
